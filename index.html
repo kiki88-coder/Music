@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>платформа музыки</title>
+
+<style>
+
+/* FIX WIDTH */
+*{
+    box-sizing: border-box;
+}
+
+body{
+    margin: 0;
+    overflow-x: hidden;
+    font-family: Arial;
+    color: white;
+
+    background: linear-gradient(
+        -45deg,
+        #000000,
+        #1a1a1a,
+        #4d4d4d,
+        #ffffff
+    );
+
+    background-size: 400% 400%;
+
+    animation: gradientBG 10s ease infinite;
+}
+
+/* ANIMATION */
+
+@keyframes gradientBG{
+
+    0%{
+        background-position: 0% 50%;
+    }
+
+    50%{
+        background-position: 100% 50%;
+    }
+
+    100%{
+        background-position: 0% 50%;
+    }
+}
+
+/* HEADER */
+header{
+    text-align: center;
+    padding: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    background: black;
+}
+
+/* LAYOUT */
+.container{
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: auto;
+    overflow: hidden;
+}
+
+/* PLAYLIST */
+.playlist{
+    width: 30%;
+    background: rgba(255,255,255,0.05);
+    padding: 15px;
+    border-radius: 15px;
+    max-height: 700px;
+    overflow-y: auto;
+
+    position: relative;
+    overflow: hidden;
+
+    backdrop-filter: blur(10px);
+
+    box-shadow:
+        0 0 20px rgba(0,140,255,0.15),
+        0 0 40px rgba(255,255,255,0.05);
+}
+
+/* LIGHT EFFECT */
+
+.playlist{
+    width: 30%;
+    padding: 15px;
+    border-radius: 15px;
+    max-height: 700px;
+    overflow-y: auto;
+
+    background: linear-gradient(
+        135deg,
+        #000000,
+        #111111,
+        #1f1f1f
+    );
+}
+
+.song{
+    padding: 12px;
+    margin: 10px 0;
+    background: linear-gradient(135deg, #001f4d, #050505);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.song:hover{
+    background: rgba(255,255,255,0.2);
+}
+
+/* PLAYER */
+.player{
+    width: 70%;
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.cover{
+    width: 250px;
+    height: 250px;
+    margin: auto;
+    border-radius: 20px;
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 0 20px rgba(0,0,0,0.6);
+}
+
+h2{
+    margin: 15px 0;
+}
+
+/* PROGRESS */
+.progress-container{
+    width: 100%;
+    height: 8px;
+    background: #333;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.progress{
+    height: 8px;
+    width: 0%;
+    background: #4c6ef5;
+    border-radius: 10px;
+}
+
+/* CONTROLS */
+.controls{
+    margin-top: 15px;
+}
+
+button{
+    margin: 5px;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #4c6ef5;
+    color: white;
+    transition: 0.3s;
+}
+
+button:hover{
+    background: #364fc7;
+}
+
+/* VOLUME */
+.volume{
+    margin-top: 15px;
+}
+
+/* SCROLLBAR */
+.playlist::-webkit-scrollbar{
+    width: 6px;
+}
+
+.playlist::-webkit-scrollbar-thumb{
+    background: #4c6ef5;
+    border-radius: 10px;
+}
+
+/* MOBILE */
+@media(max-width: 768px){
+
+    .container{
+        flex-direction: column;
+        padding: 10px;
+    }
+
+    .playlist,
+    .player{
+        width: 100%;
+    }
+
+    .cover{
+        width: 200px;
+        height: 200px;
+    }
+
+    button{
+        padding: 8px 10px;
+        margin: 3px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>🎧 MUSIC</header>
+
+<div class="container">
+
+<!-- PLAYLIST -->
+<div class="playlist">
+
+    <h3>Плейлист</h3>
+
+    <div class="song" onclick="loadSong(0)">🎵 us</div>
+    <div class="song" onclick="loadSong(1)">🎵 let me love you</div>
+    <div class="song" onclick="loadSong(2)">🎵 Unforgettable</div>
+    <div class="song" onclick="loadSong(3)">🎵 self aware</div>
+
+</div>
+
+<!-- PLAYER -->
+<div class="player">
+
+    <div class="cover" id="cover"></div>
+
+    <h2 id="title">Выбери песню</h2>
+
+    <audio id="audio"></audio>
+
+    <!-- PROGRESS -->
+    <div class="progress-container" onclick="setProgress(event)">
+        <div class="progress" id="progress"></div>
+    </div>
+
+    <small id="time">00:00 / 00:00</small>
+
+    <!-- CONTROLS -->
+    <div class="controls">
+        <button onclick="prevSong()">⏮</button>
+        <button onclick="playMusic()">▶</button>
+        <button onclick="pauseMusic()">⏸</button>
+        <button onclick="stopMusic()">⏹</button>
+        <button onclick="nextSong()">⏭</button
+    </div>
+
+    <!-- VOLUME -->
+    <div class="volume">
+        🔊
+        <input type="range"
+               min="0"
+               max="1"
+               step="0.01"
+               value="1"
+               onchange="setVolume(this.value)">
+    </div>
+
+</div>
+</div>
+
+<script>
+
+const songs = [
+
+    {
+        title:"Us",
+        file:"us.mp3",
+        cover:"us.jpg"
+    },
+
+    {
+        title:"let me love you",
+        file:"love you.mp3",
+        cover:"love.jpg"
+    },
+
+    {
+        title:"Unforgettable",
+        file:"unforgettable.mp3",
+        cover:"unfor.jpg"
+    },
+
+    {
+        title:"self aware",
+        file:"self.mp3",
+        cover:"self.png"
+    }
+
+];
+
+let current = 0;
+let shuffle = false;
+let repeat = false;
+
+const audio = document.getElementById("audio");
+const progress = document.getElementById("progress");
+const time = document.getElementById("time");
+
+function loadSong(index){
+
+    current = index;
+
+    audio.src = songs[index].file;
+
+    document.getElementById("cover").style.backgroundImage =
+        "url(" + songs[index].cover + ")";
+
+    document.getElementById("title").innerText =
+        songs[index].title;
+
+    audio.play();
+}
+
+function playMusic(){
+    audio.play();
+}
+
+function pauseMusic(){
+    audio.pause();
+}
+
+function stopMusic(){
+    audio.pause();
+    audio.currentTime = 0;
+}
+
+function nextSong(){
+
+    if(shuffle){
+
+        current = Math.floor(
+            Math.random() * songs.length
+        );
+
+    } else {
+
+        current++;
+
+        if(current >= songs.length){
+            current = 0;
+        }
+    }
+
+    loadSong(current);
+}
+
+function prevSong(){
+
+    current--;
+
+    if(current < 0){
+        current = songs.length - 1;
+    }
+
+    loadSong(current);
+}
+
+function toggleShuffle(){
+
+    shuffle = !shuffle;
+
+    alert("Shuffle: " + shuffle);
+}
+
+function toggleRepeat(){
+
+    repeat = !repeat;
+
+    alert("Repeat: " + repeat);
+}
+
+function setVolume(value){
+
+    audio.volume = value;
+}
+
+/* PROGRESS BAR */
+
+audio.addEventListener("timeupdate", ()=>{
+
+    const percent =
+        (audio.currentTime / audio.duration) * 100;
+
+    progress.style.width = percent + "%";
+
+    let ct = formatTime(audio.currentTime);
+    let dt = formatTime(audio.duration);
+
+    if(isNaN(audio.duration)){
+        dt = "00:00";
+    }
+
+    time.innerText = ct + " / " + dt;
+});
+
+function setProgress(e){
+
+    const width = e.currentTarget.clientWidth;
+
+    const clickX = e.offsetX;
+
+    audio.currentTime =
+        (clickX / width) * audio.duration;
+}
+
+function formatTime(sec){
+
+    let m = Math.floor(sec / 60);
+    let s = Math.floor(sec % 60);
+
+    if(isNaN(sec)){
+        return "00:00";
+    }
+
+    if(s < 10){
+        s = "0" + s;
+    }
+
+    if(m < 10){
+        m = "0" + m;
+    }
+
+    return m + ":" + s;
+}
+
+/* AUTO NEXT */
+
+audio.addEventListener("ended", ()=>{
+
+    if(repeat){
+
+        audio.currentTime = 0;
+        audio.play();
+
+    } else {
+
+        nextSong();
+    }
+});
+
+</script>
+
+</body>
+</html>

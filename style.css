@@ -1,0 +1,163 @@
+footer{
+    text-align:center;
+    padding:40px;
+    color:#888;
+}
+
+/* mobile */
+
+@media(max-width:700px){
+
+.hero h1{
+    font-size:40px;
+}
+
+.search{
+    width:100%;
+    margin-top:20px;
+}
+
+.player{
+    justify-content:center;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<header>
+
+<div class="logo">NEXON MUSIC</div>
+
+<input type="text" class="search" placeholder="Search future music...">
+
+</header>
+
+<section class="hero">
+    <h1>Future Sound Experience</h1>
+    <p>50 Synthwave & Dark R&B Tracks</p>
+</section>
+
+<section class="music-grid">
+
+<!-- 50 TRACKS -->
+
+<!-- COPY CARD -->
+
+<div class="card">
+<img src="https://picsum.photos/400?random=1">
+<div class="card-content">
+<h2>Midnight Echo</h2>
+<p>Dark Synthwave</p>
+<button class="play-btn">▶</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/400?random=2">
+<div class="card-content">
+<h2>Neon Tears</h2>
+<p>Future R&B</p>
+<button class="play-btn">▶</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/400?random=3">
+<div class="card-content">
+<h2>Lost In Tokyo</h2>
+<p>Night Vibes</p>
+<button class="play-btn">▶</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/400?random=4">
+<div class="card-content">
+<h2>After Midnight</h2>
+<p>Synth Pop</p>
+<button class="play-btn">▶</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/400?random=5">
+<div class="card-content">
+<h2>Velvet Sky</h2>
+<p>Future Bass</p>
+<button class="play-btn">▶</button>
+</div>
+</div>
+
+<!-- ДАЛЬШЕ МОЖНО КОПИРОВАТЬ -->
+<!-- МЕНЯЙ ТОЛЬКО random=6,7,8 -->
+<!-- И НАЗВАНИЯ ТРЕКОВ -->
+
+<!-- ЕЩЁ ПРИМЕРЫ -->
+
+<div class="card">
+<img src="https://picsum.photos/400?random=6">
+<div class="card-content">
+<h2>City Lights</h2>
+<p>Electro Soul</p>
+<button class="play-btn">▶</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/400?random=7">
+<div class="card-content">
+<h2>Phantom Love</h2>
+<p>Dark Pop</p>
+<button class="play-btn">▶</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/400?random=8">
+<div class="card-content">
+<h2>Digital Heart</h2>
+<p>Cyber Music</p>
+<button class="play-btn">▶</button>
+</div>
+</div>
+
+</section>
+
+<div class="player">
+
+<div class="player-info">
+
+<img src="https://picsum.photos/100?random=55">
+
+<div>
+<h3>Midnight Echo</h3>
+<p>Playing now...</p>
+</div>
+
+</div>
+
+<div class="controls">
+<button>⏮</button>
+<button>▶</button>
+<button>⏭</button>
+</div>
+
+<div class="visualizer">
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+</div>
+
+</div>
+
+<footer>
+NEXON MUSIC © 2026
+</footer>
+
+</body>
+</html>
